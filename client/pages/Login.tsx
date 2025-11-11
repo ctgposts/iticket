@@ -47,13 +47,15 @@ export default function Login() {
       return;
     }
 
-    const success = await login(credentials);
+    try {
+      const success = await login(credentials);
 
-    if (!success) {
-      setError("Invalid username or password");
+      if (!success) {
+        setError("Invalid username or password");
+      }
+    } finally {
+      setIsLoading(false);
     }
-
-    setIsLoading(false);
   };
 
   const demoCredentials = [
