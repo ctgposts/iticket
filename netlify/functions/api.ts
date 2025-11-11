@@ -5,9 +5,11 @@ import { createServer } from "../../server";
 const app = createServer();
 
 // Configure for serverless environment
-if (process.env.NODE_ENV === "production") {
-  // Production optimizations
-  app.set("trust proxy", true);
+app.set("trust proxy", true);
+
+// Ensure NODE_ENV is set to production for serverless
+if (!process.env.NODE_ENV) {
+  process.env.NODE_ENV = "production";
 }
 
 // Export the serverless handler

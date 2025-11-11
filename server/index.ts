@@ -28,8 +28,8 @@ export function createServer() {
     cors({
       origin:
         process.env.NODE_ENV === "production"
-          ? ["https://your-domain.com"] // Add your production domain
-          : ["http://localhost:3000", "http://localhost:5173"], // Development origins
+          ? (process.env.ALLOWED_ORIGINS || "").split(",").filter(Boolean)
+          : ["http://localhost:3000", "http://localhost:5173", "http://localhost:8080"], // Development origins
       credentials: true,
     }),
   );
